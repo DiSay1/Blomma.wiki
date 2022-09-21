@@ -1,0 +1,92 @@
+# Options
+
+Options is a variable you can create for handler settings. May not be declared.
+
+It is declared like this:
+```lua
+options = {
+    Address = "/websocket", -- The path for the user.
+    WebSocket = true, -- Is it WebSocket?
+}
+```
+
+Now more about each value.
+
+Address - needed to determine the path along which the handler is called. No ad required. According to the standard, it has values relative to the web folder (without specifying the folder itself in the path). Required Only has a String data type.
+
+WebSocket - needed to define a WebSocket handler. Doesn't require an announcement. The default is false. Must have only the Bool data type.
+
+# HTTP Handler
+
+It is always required to have a Handler function in it. The function, in turn, must take 1 parameter - request (the name can be anything).
+The function should look like this:
+```lua
+function Handler (request)
+    request.write("Hello world!")
+end
+```
+The function is always called on any HTTP request. The function name should always be "Handler".
+## HTTP Request
+Here it will be about the parameter passed to the Handler function.
+The parameter has the following functionality:
+```lua
+request.method -- Used to determine the type of HTTP request
+request.write("") -- Used to send a response to the client.
+request.getQuery("") -- Used to get data from Query parameters.
+request.getHeader("") -- Used to get data from HTTP headers.
+request.getFormData({""}) -- Used to get data from HTTP POST requests.
+```
+
+### - request.method
+Created to determine the type of HTTP request.
+
+Usage:
+```lua
+if request.method == "POST" then
+    postData = request.getFormData({"message"})
+    request.write(postData.message)
+end
+```
+
+### - request.write("")
+Used to send a response to the client. It takes only a string as a parameter.
+
+Usage: 
+```lua
+request.send("Hello world!")
+```
+
+### - request.getQuery("key")
+Used only to get Query parameters passed by the client. It takes only the parameter key as a string as an argument. 
+The function returns only a string.
+
+Usage: `localhost:8080/?index=1234`
+```lua
+index = request.getQuery("index") 
+request.write(query) -- The user will be shown "1234"
+```
+
+### - request.getHeader("key")
+Works on the principle of request.getQuery(). But only used to get headers.
+
+Usage: 
+```lua
+token = req.getHeader("Token")
+if token == "1234" then
+   req.write("The token is valid.") 
+end
+```
+
+### - request.getFormData({"message"})
+Used to get the data provided in the POST request. It takes as an argument only the table containing the keys of the values you want to get. Returns a table containing the key values.
+
+Usage: 
+```lua
+postData = req.getFormData({"message", "user"}) -- Getting message values
+req.write(postData.message) -- Return message values
+req.write(postData.user) -- Return user values
+```
+
+# WebSocket Handler
+
+Documentation in writing...
