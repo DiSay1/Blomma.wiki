@@ -4,6 +4,7 @@ Welcome to the Blomma wiki!
 ***
 
 We use [gopher-lua](https://github.com/yuin/gopher-lua) as the Lua virtual machine. Perhaps you can use its functionality to write projects, but I do not guarantee 100% roboticity.
+
 **It is assumed that you already have Golang 1.18+ installed.**
 
 1. Copy the repository.
