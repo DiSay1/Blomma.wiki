@@ -37,3 +37,7 @@ function Handler (request)
     request.write(value)
 end
 ```
+8. Go to the previously created bin folder and run our binary.
+ - `$ .\blomma.exe` or `$ .\blomma` if you are on Linux
+9. Open a browser and navigate to `localhost:8080/`
+ ![image](https://user-images.githubusercontent.com/75474520/191565205-c208eb91-bcc2-4476-bc63-5b4db2a77b24.png)
