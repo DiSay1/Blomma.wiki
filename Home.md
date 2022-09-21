@@ -15,7 +15,7 @@ Welcome to the Blomma wiki!
  - `$ cd .\bin\`
 5. Create 'web' and 'static' folders
  - What is the "web" folder?
-> This folder is needed to store Lua scripts. New script in this folder = new path and its new handler. More details here
+> This folder is needed to store Lua scripts. New script in this folder = new path and its new handler. More details [here](https://github.com/DiSay1/Blomma/wiki/Web-&-Static-folder)
  - What is the "static" folder?
 > This folder is needed to store media files, etc. lua files don't work here because every file here is returned as a download file.
 
