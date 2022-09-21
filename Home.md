@@ -10,7 +10,7 @@ Welcome to the Blomma wiki!
 2. Go to the source folder.
  - `$ cd Blomma`
 3. Compiling sources.
- - `$ go build -o .\bin\blomma.exe` or `$ go build -o .\bin\blomma` if you are on Linux
+ - `$ go build -o .\bin\blomma.exe` or `$ go build -o ./bin/blomma` if you are on Linux
 4. Go to the folder with the binary.
  - `$ cd .\bin\`
 5. Create 'web' and 'static' folders
