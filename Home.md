@@ -1,1 +1,39 @@
 Welcome to the Blomma wiki!
+
+## Getting start
+***
+
+**It is assumed that you already have Golang 1.18+ installed.**
+
+1. Copy the repository.
+ - `$ git clone https://github.com/DiSay1/Blomma.git`
+2. Go to the source folder.
+ - `$ cd Blomma`
+3. Compiling sources.
+ - `$ go build -o .\bin\blomma.exe` or `$ go build -o .\bin\blomma` if you are on Linux
+4. Go to the folder with the binary.
+ - `$ cd .\bin\`
+5. Create 'web' and 'static' folders
+ - What is the "web" folder?
+> This folder is needed to store Lua scripts. New script in this folder = new path and its new handler. More details here
+ - What is the "static" folder?
+> This folder is needed to store media files, etc. lua files don't work here because every file here is returned as a download file.
+
+> `$ mkdir web` & `$ mkdir static`
+6. You can put favicon.ico into the static folder if you want to use Blomma to write websites. Now in the web folder, create an index.lua file.
+7. Place the following code in the index.lua file:
+ ```lua
+-- Handler options
+options = {
+    Address = "/", -- Web path
+}
+
+-- Function called on HTTP request
+function Handler (request)
+    -- Write values from Query parameters
+    local value = request.getQuery("value")
+    
+    -- Displaying the values
+    request.write(value)
+end
+```
