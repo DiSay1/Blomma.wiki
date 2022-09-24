@@ -1,6 +1,12 @@
 Welcome to the Blomma wiki!
 
-## Getting start
+**I recommend reading in this order:**
+ - [Getting start](https://github.com/DiSay1/Blomma/wiki#getting-start)
+ - [Web & Static folder](https://github.com/DiSay1/Blomma/wiki/Web-&-Static-folder)
+ - [Basic](https://github.com/DiSay1/Blomma/wiki/Basic)
+ - [Standart Library](https://github.com/DiSay1/Blomma/wiki/Standart-Library)
+
+# Getting start
 ***
 
 We use [gopher-lua](https://github.com/yuin/gopher-lua) as the Lua virtual machine. Perhaps you can use its functionality to write projects, but I do not guarantee 100% roboticity.
