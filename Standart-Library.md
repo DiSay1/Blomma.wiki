@@ -7,6 +7,8 @@ Why is this library needed?
 
 This library solves one of Blomm's problems. The problem is that you cannot exchange data between handlers due to the fact that for each new handler in the web folder, a new state of the Lua virtual machine is created that cannot simply interact with each other. Therefore, you need this library if you want to use global values.
 
+P.S. All values are stored in RAM
+
 ## Tutorial
 
 **Be sure to read [this](https://github.com/DiSay1/Blomma/wiki#getting-start) to get started!**
