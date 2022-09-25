@@ -76,5 +76,5 @@ function Handler (request)
 end
 ```
 12. Reboot the server, you already know how to do it
-13. If you have not closed the browser yet, open the path `http://localhost:8080/value?value=Dynamic%20Hello%20World` there
+13. If you have not closed the browser yet, open the path `http://localhost:8080/value?value=Dynamic Hello World` there
 ![image](https://user-images.githubusercontent.com/75474520/192141687-0043009d-8a56-4390-9746-eb43a70557da.png)
