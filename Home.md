@@ -21,19 +21,49 @@ We use [gopher-lua](https://github.com/yuin/gopher-lua) as the Lua virtual machi
  - `$ go build -o .\bin\blomma.exe` or `$ go build -o ./bin/blomma` if you are on Linux
 4. Go to the folder with the binary.
  - `$ cd .\bin\`
-5. Create 'web' and 'static' folders
- - What is the "web" folder?
-> This folder is needed to store Lua scripts. New script in this folder = new path and its new handler. More details [here](https://github.com/DiSay1/Blomma/wiki/Web-&-Static-folder)
- - What is the "static" folder?
-> This folder is needed to store media files, etc. lua files don't work here because every file here is returned as a download file.
+5. Run the binary
+ - `$ .\blomma.exe` or `$ ./blomma` if you are on Linux
+6. Go to config
+ - We find the item "dev_mode" there and set it to true.
+```toml
+dev_mode = true
 
-> `$ mkdir web` & `$ mkdir static`
-6. You can put favicon.ico into the static folder if you want to use Blomma to write websites. Now in the web folder, create an index.lua file.
-7. Place the following code in the index.lua file:
- ```lua
+[SSL]
+  cert_file = ""
+  key_file = ""
+  ssl = false
+
+[server]
+  address = ""
+  port = 8080
+```
+7. Reboot the server
+ - Press enter and enter the command from point 5 again
+8. Check if the `web` folder contains the `index.lua` file
+ - Its content should be like this:
+```lua
+-- Handler Options
+options = {
+    Address = "/", -- Web path to handler
+}
+
+-- Function called on request
+function Handler (request)
+    -- Outputting the values of the desired variable
+    request.write("Hello world!")
+end
+```
+9. If your server is running, go to the browser for the address shown when the server started. Usually this is `localhost:8080`
+ - On the displayed page, you should have the word `Hello World` displayed
+![image](https://user-images.githubusercontent.com/75474520/192141748-97cf86ae-779c-4c01-a251-6e3286cac892.png)
+
+10. Let's create another handler.
+ - In the folder `./web` create a file `value.lua`
+11. And put the following code in it:
+```lua
 -- Handler options
 options = {
-    Address = "/", -- Web path
+    Address = "/value", -- Web path
 }
 
 -- Function called on HTTP request
@@ -45,7 +75,6 @@ function Handler (request)
     request.write(value)
 end
 ```
-8. Go to the previously created bin folder and run our binary.
- - `$ .\blomma.exe` or `$ ./blomma` if you are on Linux
-9. Open a browser and navigate to `localhost:8080/`
- ![image](https://user-images.githubusercontent.com/75474520/191565205-c208eb91-bcc2-4476-bc63-5b4db2a77b24.png)
+12. Reboot the server, you already know how to do it
+13. If you have not closed the browser yet, open the path `http://localhost:8080/value?value=Dynamic%20Hello%20World` there
+![image](https://user-images.githubusercontent.com/75474520/192141687-0043009d-8a56-4390-9746-eb43a70557da.png)
