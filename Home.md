@@ -3,6 +3,7 @@ Welcome to the Blomma wiki!
 **I recommend reading in this order:**
  - [Getting start](https://github.com/DiSay1/Blomma/wiki#getting-start)
  - [Web & Static folder](https://github.com/DiSay1/Blomma/wiki/Web-&-Static-folder)
+ - [Config](https://github.com/DiSay1/Blomma/wiki/Config)
  - [Basic](https://github.com/DiSay1/Blomma/wiki/Basic)
  - [Standart Library](https://github.com/DiSay1/Blomma/wiki/Standart-Library)
 
