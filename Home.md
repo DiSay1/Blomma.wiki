@@ -20,7 +20,7 @@ We use [gopher-lua](https://github.com/yuin/gopher-lua) as the Lua virtual machi
 3. Compiling sources.
  - `$ go build -o .\bin\blomma.exe` or `$ go build -o ./bin/blomma` if you are on Linux
 4. Go to the folder with the binary.
- - `$ cd .\bin\`
+ - `$ cd ./bin/`
 5. Run the binary
  - `$ .\blomma.exe` or `$ ./blomma` if you are on Linux
 6. Go to config
