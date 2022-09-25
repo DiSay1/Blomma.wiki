@@ -78,3 +78,5 @@ end
 12. Reboot the server, you already know how to do it
 13. If you have not closed the browser yet, open the path `http://localhost:8080/value?value=Dynamic Hello World` there
 ![image](https://user-images.githubusercontent.com/75474520/192141687-0043009d-8a56-4390-9746-eb43a70557da.png)
+
+For more understanding, I recommend reading: [Web & Static folder](https://github.com/DiSay1/Blomma/wiki/Web-&-Static-folder) & [Basic](https://github.com/DiSay1/Blomma/wiki/Basic)
