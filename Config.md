@@ -1,3 +1,5 @@
+The config is created automatically (if it is missing). And always stored in the `config.toml` file
+
 # Info
 ```toml
 dev_mode = true
