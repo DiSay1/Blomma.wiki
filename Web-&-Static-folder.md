@@ -1,7 +1,7 @@
 # Web folder
 
-This folder is used for .lua and .html files that should be visible on your site.
-Creating any .lua or .html file here is the same as creating a new path. Those. if you create a page.lua file here, you will have already noticed in the browser that it most often refers to the paths `localhost:8080/page.lua`. So if you create a page.html file.
+This folder is used for `.lua` and `.html` files that should be visible on your site.
+Creating any `.lua` or `.html` file here is the same as creating a new path. Those. if you create a `page.lua` file here, you will have already noticed in the browser that it most often refers to the paths `localhost:8080/page.lua`. So if you create a `page.html` file.
 
 # Static folfer
 
@@ -12,4 +12,4 @@ Lua files should not be placed here, because they simply will not be executed, b
 # Important!
 
 The static and web paths must not match.
-For example, if you create index.html in static and in the web folder, the client will have the option from static.
+For example, if you create `index.html` in static and in the web folder, the client will have the option from static.
