@@ -97,6 +97,7 @@ options = {
 ```
 
 Instead of creating a Handler function like in an HTTP handler, we create a WSHandler (short for WebSocket Handler).
+
 ```lua
 function WSHandler(conn)
     while true do
@@ -106,11 +107,61 @@ function WSHandler(conn)
     end
 end
 ```
-This function (WSHandler) will be called each time a connection is created. Also, when creating a connection, the WebSocket handler file will be loaded into a new state of the Lua virtual machine. Those. in a handler websocket file, you are always interacting with only 1 connection. To interact connections with each other, use [valueController](https://github.com/DiSay1/Blomma/wiki/Standart-Library#valuecontroller)
+This function (WSHandler) will be called each time a connection is created. Also, when creating a connection, the WebSocket handler file will be loaded into a new state of the Lua virtual machine. Those. in a handler websocket file, you are always interacting with only 1 connection. To interact connections with each other, use [valueController](https://github.com/DiSay1/Blomma/wiki/Standart-Library#valuecontroller).
+
+The WSHandler function always takes 1 parameter, which accepts client connections.
+
+Also in the handler there should be a function to close the processing of closing the connection. This function always takes 1 parameter to which data about closing is passed. It looks like this:
+```lua
+function onClose(data)
+end
+```
 
 ## First project with WebSocket
 
 Explore [BlommaChat](https://github.com/DiSay1/BlommaChat) (If there is nothing there, then don't worry, I will describe how it works and a lesson on how to repeat it soon)
 
 ### Echo server with WebSocket and Blomma
+Writing an Echo server with Blomma is very easy. The whole code might look like this:
+```lua
+options = {
+    WebSocket = true,
+}
 
+function WSHandler(conn)
+    while true do
+        local msg = conn.read()
+
+        conn.write(msg.mt, msg.data)
+    end
+end
+
+function onClose()
+end
+```
+Looks very simple, right? But I recommend adding a check to see if the connection is open, this will save us from unnecessary bugs and errors during work. So our code now looks like this:
+```lua
+options = {
+    WebSocket = true,
+}
+
+local connectionIsOpen = false
+
+function WSHandler(conn)
+    connectionIsOpen = true
+
+    while true do
+        local msg = conn.read()
+
+        if connectionIsOpen ~= true then
+            return
+        end
+
+        conn.write(msg.mt, msg.data)
+    end
+end
+
+function onClose()
+    connectionIsOpen = false
+end
+```
