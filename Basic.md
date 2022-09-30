@@ -108,9 +108,9 @@ end
 ```
 This function (WSHandler) will be called each time a connection is created. Also, when creating a connection, the WebSocket handler file will be loaded into a new state of the Lua virtual machine. Those. in a handler websocket file, you are always interacting with only 1 connection. To interact connections with each other, use [valueController](https://github.com/DiSay1/Blomma/wiki/Standart-Library#valuecontroller)
 
-# First project with WebSocket
+## First project with WebSocket
 
 Explore [BlommaChat](https://github.com/DiSay1/BlommaChat) (If there is nothing there, then don't worry, I will describe how it works and a lesson on how to repeat it soon)
 
-## Echo server with WebSocket and Blomma
+### Echo server with WebSocket and Blomma
 
