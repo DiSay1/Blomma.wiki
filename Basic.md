@@ -89,4 +89,28 @@ req.write(postData.user) -- Return user values
 
 # WebSocket Handler
 
-Documentation in writing...
+Blomma has native support for WebSocket. The WebSocket handler is almost the same as a regular HTTP handler, i.e. by creating a `.lua` file in the `web` folder. In the handler file, we create options and set `WebSocket = true`.
+```lua 
+options = {
+    WebSocket = true,
+}
+```
+
+Instead of creating a Handler function like in an HTTP handler, we create a WSHandler (short for WebSocket Handler).
+```lua
+function WSHandler(conn)
+    while true do
+        data = conn.read()
+
+        conn.write(data.mt, data.data)
+    end
+end
+```
+This function (WSHandler) will be called each time a connection is created. Also, when creating a connection, the WebSocket handler file will be loaded into a new state of the Lua virtual machine. Those. in a handler websocket file, you are always interacting with only 1 connection. To interact connections with each other, use [valueController](https://github.com/DiSay1/Blomma/wiki/Standart-Library#valuecontroller)
+
+# First project with WebSocket
+
+Explore [BlommaChat](https://github.com/DiSay1/BlommaChat) (If there is nothing there, then don't worry, I will describe how it works and a lesson on how to repeat it soon)
+
+## Echo server with WebSocket and Blomma
+
