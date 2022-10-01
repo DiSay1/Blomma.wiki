@@ -165,3 +165,49 @@ function onClose()
     connectionIsOpen = false
 end
 ```
+
+## WebSocket Connection
+The client connection is passed as an argument to the WebSocket handler function. Usually the parameter is named `conn`
+```lua
+function WSHandler(conn)
+end
+```
+
+### conn.write("")
+A function to send data to the client. The first argument it takes is the message type, which must always be an INT type, the second argument is the data to be sent, the data type of which must always be a string.
+
+Usage: 
+```lua
+conn.write(msg.mt, "Hello world!")
+```
+
+### conn.read()
+Function for reading data from the client. Always returns a table with the read information.
+
+Usage: 
+```lua
+msg = conn.read()
+
+conn.write(msg.mt, msg.data)
+```
+
+#### msg.mt
+Contains the type of message read
+
+#### msg.data 
+Contains read message data
+
+### conn.close()
+Closes current connections.
+
+Usage:
+```lua
+conn.close()
+```
+
+## OnClose
+```lua
+function onClose(data)
+end
+```
+Called if the connection has been closed, passes a table with information about the message as a parameter. The table is identical to the table returned by `conn.read()`
