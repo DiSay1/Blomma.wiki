@@ -114,6 +114,7 @@ This function is designed to remove information you do not need from memory. Ret
 # json
 ```lua
 local json = require "json"
+```
 Library for working with JSON
 
 **To write this library, I used [gopher-json](https://github.com/layeh/gopher-json) sources**
