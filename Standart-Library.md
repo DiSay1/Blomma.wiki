@@ -110,3 +110,36 @@ valueController.removeValue("key")
 ```
 
 This function is designed to remove information you do not need from memory. Returns nothing. It takes the key of the value you don't need as an argument.
+
+# json
+```lua
+local json = require "json"
+Library for working with JSON
+
+**To write this library, I used [gopher-json](https://github.com/layeh/gopher-json) sources**
+
+## json.Decode("")
+Used to decode a string into a table. Takes a string, returns a table
+
+Usage:
+```lua
+str = '{"key", "value"}'
+
+data = json.Decode(str)
+
+print(data.key) -- Will output "value"
+```
+
+## json.Encode()
+Used to encode a table into a string. Takes a table, returns a string
+
+Usage:
+```lua
+data = {
+    key = "value",
+}
+
+data = json.Encode(data)
+
+print(data) -- Will output "{"key", "value"}"
+```
